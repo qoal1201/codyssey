@@ -2,6 +2,8 @@
 
 로고 연결 장면과 여러 공간 조작을 반영한 최신 구성은 [모션 그래픽 스토리보드 v3](storyboard-motion-v3.md)에 있다. [v2](storyboard-motion-v2.md)는 로고 연출, [v1](storyboard-motion-v1.md)은 처음 제안한 구성을 담고 있다.
 
+첫 2.8초의 연출은 [아래에서 위로 따라가는 카메라 시안](opening-camera-rise.md)에 반영했다.
+
 ## 서비스 정체성
 
 - **광고 대상:** [pvqgames.com](https://pvqgames.com/). 사용자가 실제 다른 사람에게 pvq를 소개할 목적으로 선택했다.
