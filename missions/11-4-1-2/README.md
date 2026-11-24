@@ -2,7 +2,7 @@
 
 로고 연결 장면과 여러 공간 조작을 반영한 최신 구성은 [모션 그래픽 스토리보드 v3](storyboard-motion-v3.md)에 있다. [v2](storyboard-motion-v2.md)는 로고 연출, [v1](storyboard-motion-v1.md)은 처음 제안한 구성을 담고 있다.
 
-첫 2.8초의 연출은 [아래에서 위로 따라가는 카메라 시안](opening-camera-rise.md)에 반영했다.
+첫 2.8초의 최신 연출은 [수직으로 퍼지는 주황빛 시안](opening-vertical-wave.md)이다. [이전 상승 카메라 시안](opening-camera-rise.md)은 비교용이다.
 
 ## 서비스 정체성
 
