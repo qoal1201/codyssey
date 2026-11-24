@@ -1,5 +1,7 @@
 # 11/4 1-2 — pvqgames.com 10초 소개 광고
 
+로고로 시작하는 구성은 [모션 그래픽 스토리보드 초안](storyboard-motion-v1.md)에서 이어간다.
+
 ## 서비스 정체성
 
 - **광고 대상:** [pvqgames.com](https://pvqgames.com/). 사용자가 실제 다른 사람에게 pvq를 소개할 목적으로 선택했다.
