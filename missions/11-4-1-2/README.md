@@ -4,7 +4,7 @@
 
 첫 2.8초의 최신 연출은 [수직으로 퍼지는 주황빛 시안](opening-vertical-wave.md)이다. [이전 상승 카메라 시안](opening-camera-rise.md)은 비교용이다.
 
-[10초 전체 흐름 시안 기록](animatic-flow-v1.md)에 오프닝, 세 가지 공간 조작, 브랜드 엔드카드를 연결한 결과를 정리했다.
+[10초 전체 흐름 v2](animatic-flow-v2.md)는 세 조작의 시간을 늘리고 로고 모션과 방문 안내로 끝난다. [전체 흐름 v1](animatic-flow-v1.md)은 비교용이다.
 
 ## 서비스 정체성
 
