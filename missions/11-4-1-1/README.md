@@ -83,13 +83,13 @@
 - [x] `model-comparison.md`
 - [x] `system-design.md` (v1·v2 전문, 예시, 사실 판정 및 [독립 실행 입력](docs/sol-comparison-input.md) 준비)
 - [x] `run-log.md` (Sol 대화 원문 11발화, 학습자 사실 판정 6/6 Pass, [독립 비교 3회 및 동일 입력 반복](docs/sol-comparison-results.md))
-- [ ] `unresolved.md` (자료만으로 확정할 수 없었던 과업 2건과 시도 기록. 학습자가 직접 적는 이유 미작성)
+- [x] `unresolved.md` (미해결 과업 2건의 시도와 학습자가 직접 작성한 이유)
 
-사용자가 모델명, 실행 시각, 무료 플랜 여부를 보고했다. 화면 증거와 동일 입력 사용은 미확인으로 표시했다. 저장소 공개·제출은 별도 승인 범위로 둔다.
+네 산출물과 실험 기록을 로컬에서 마무리했다. 최초 세 모델 비교에서 모델명, 실행 시각, 무료 플랜 여부는 사용자 보고다. 화면 증거와 외부 모델에 입력한 전문은 확보하지 못했다. GitHub 반영과 제출은 대기 중이다.
 
 ## 메인 세션 인계 산출물
 
-[개발 인계서](docs/development-handoff.md)에 최신 결정을 모았다. 미션의 실험과 제출 기록을 먼저 마무리하고, 그 뒤 인계서를 최종 정리해 개발 저장소에 반영한다. [이전 통합 초안](docs/game-concept.md)은 작업 기록이다.
+[최종 개발 인계서](docs/development-handoff.md)에 세 모델에서 반영한 설계와 사용자 확정 사항을 모았다. Pocket Arcade의 Dogfight 기획 문서에 개발 범위와 첫 시험 구간을 반영했다. [이전 통합 초안](docs/game-concept.md)은 작업 기록이다.
 
 ## 작업 근거
 
