@@ -1,6 +1,6 @@
 # 11/4 1-2 — pvqgames.com 10초 소개 광고
 
-로고의 `p`·`v`·`q` 움직임을 반영한 최신 구성은 [모션 그래픽 스토리보드 v2](storyboard-motion-v2.md)에 있다. [v1](storyboard-motion-v1.md)은 처음 제안한 구성이다.
+로고 연결 장면과 여러 공간 조작을 반영한 최신 구성은 [모션 그래픽 스토리보드 v3](storyboard-motion-v3.md)에 있다. [v2](storyboard-motion-v2.md)는 로고 연출, [v1](storyboard-motion-v1.md)은 처음 제안한 구성을 담고 있다.
 
 ## 서비스 정체성
 
