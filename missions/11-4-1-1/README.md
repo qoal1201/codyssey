@@ -82,7 +82,7 @@
 
 - [x] `model-comparison.md`
 - [x] `system-design.md` (v1·v2 전문, 예시, 사실 판정 및 [독립 실행 입력](docs/sol-comparison-input.md) 준비)
-- [ ] `run-log.md` (Sol 검증 응답 기록. 학습자 사실 판정 6/6 Pass. Sol 후속 대화 원문 11발화와 인계서 기준 예비 비교 기록. 독립 비교 미완료)
+- [x] `run-log.md` (Sol 대화 원문 11발화, 학습자 사실 판정 6/6 Pass, [독립 비교 3회 및 동일 입력 반복](docs/sol-comparison-results.md))
 - [ ] `unresolved.md` (자료만으로 확정할 수 없었던 과업 2건과 시도 기록. 학습자가 직접 적는 이유 미작성)
 
 사용자가 모델명, 실행 시각, 무료 플랜 여부를 보고했다. 화면 증거와 동일 입력 사용은 미확인으로 표시했다. 저장소 공개·제출은 별도 승인 범위로 둔다.
