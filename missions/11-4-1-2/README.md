@@ -6,6 +6,8 @@
 
 [10초 전체 흐름 v2](animatic-flow-v2.md)는 세 조작의 시간을 늘리고 로고 모션과 방문 안내로 끝난다. [전체 흐름 v1](animatic-flow-v1.md)은 비교용이다.
 
+[모션 개선 v3](motion-polish-v3.md)에 Gemini Omni 시도와 오픈소스 이징을 적용한 쟁반·로고 수정 결과를 정리했다.
+
 ## 서비스 정체성
 
 - **광고 대상:** [pvqgames.com](https://pvqgames.com/). 사용자가 실제 다른 사람에게 pvq를 소개할 목적으로 선택했다.
