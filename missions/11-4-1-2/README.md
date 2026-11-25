@@ -8,6 +8,8 @@
 
 [모션 개선 v3](motion-polish-v3.md)에 Gemini Omni 시도와 오픈소스 이징을 적용한 쟁반·로고 수정 결과를 정리했다.
 
+[세 조작의 레퍼런스와 장면별 결정](spatial-control-reference.md)에 기울이기와 겨누기를 다시 다듬기 위한 사례와 15초 가안을 모았다.
+
 ## 서비스 정체성
 
 - **광고 대상:** [pvqgames.com](https://pvqgames.com/). 사용자가 실제 다른 사람에게 pvq를 소개할 목적으로 선택했다.
