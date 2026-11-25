@@ -10,6 +10,8 @@
 
 [세 조작의 레퍼런스와 장면별 결정](spatial-control-reference.md)에 기울이기와 겨누기를 다시 다듬기 위한 사례와 15초 가안을 모았다.
 
+[폰 화면과 게임 반응을 함께 보여주는 장면 설계](spatial-control-shot-plan.md)에는 개발 소스에서 확인한 조작기 화면과 조작당 5초의 가안을 정리했다.
+
 ## 서비스 정체성
 
 - **광고 대상:** [pvqgames.com](https://pvqgames.com/). 사용자가 실제 다른 사람에게 pvq를 소개할 목적으로 선택했다.
