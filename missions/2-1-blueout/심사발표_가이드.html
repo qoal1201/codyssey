@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BLUEOUT 10초 광고 — 심사 발표 올인원 가이드 (Codyssey 2-1)</title>
+<style>
+  :root {
+    --bg: #0C1220;
+    --panel: #131C31;
+    --panel-2: #0F172A;
+    --line: #26334D;
+    --text: #F8FAFC;
+    --cream: #FAF6EE;
+    --muted: #94A3B8;
+    --cyan: #38BDF8;
+    --green: #34D399;
+    --amber: #FBBF24;
+    --red: #F87171;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height: 1.55;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(12, 18, 32, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .pill {
+    background: var(--cyan);
+    color: #062135;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  .brand h1 { margin: 0; font-size: 16px; color: var(--cream); }
+  .nav-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-pills a {
+    font-size: 11.5px;
+    color: #CBD5E1;
+    text-decoration: none;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+  .nav-pills a:hover { border-color: var(--cyan); color: var(--cyan); }
+  .controls { display: flex; align-items: center; gap: 8px; }
+  .timer {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    color: var(--amber);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+  }
+  button {
+    cursor: pointer;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--text);
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  button:hover { border-color: var(--cyan); color: var(--cyan); }
+  button.primary { background: var(--cyan); color: #062135; border-color: var(--cyan); }
+  .progress-wrap { width: 100%; height: 4px; background: #1E293B; }
+  .progress-bar {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--cyan), var(--green));
+    transition: width 0.25s ease;
+  }
+  main { max-width: 1040px; margin: 22px auto 72px; padding: 0 20px; }
+  .intro {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .intro p { margin: 0; color: #CBD5E1; font-size: 13.5px; }
+  .status-chip {
+    font-size: 12px; font-weight: 700; color: var(--green);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    background: rgba(52, 211, 153, 0.08);
+    padding: 5px 11px; border-radius: 999px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    scroll-margin-top: 84px;
+  }
+  .card.done { border-color: rgba(52, 211, 153, 0.6); }
+  .card-head {
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.025);
+    border-bottom: 1px solid var(--line);
+  }
+  .head-left { display: flex; align-items: center; gap: 12px; }
+  .chk { width: 19px; height: 19px; accent-color: var(--green); cursor: pointer; }
+  .step-num { font-size: 11px; font-weight: 800; color: var(--cyan); letter-spacing: 0.05em; display: block; }
+  .card-title { margin: 0; font-size: 16px; color: var(--cream); }
+  .tag {
+    font-size: 11.5px; color: var(--amber);
+    background: rgba(251, 191, 36, 0.1);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    padding: 4px 10px; border-radius: 8px; white-space: nowrap;
+  }
+  .card-body { padding: 16px 20px; }
+  .script-box {
+    background: var(--panel-2);
+    border-left: 3px solid var(--cyan);
+    padding: 11px 14px;
+    border-radius: 0 8px 8px 0;
+    margin: 6px 0 14px;
+    font-size: 14px;
+    color: var(--cream);
+  }
+  .sub-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--cyan);
+    letter-spacing: 0.04em;
+    margin: 12px 0 6px;
+    display: block;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.8px;
+    margin: 6px 0 10px;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 7.5px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--panel-2); color: var(--cyan); font-weight: 700; width: 22%; }
+  .tbl-wide th { width: auto; }
+  .prompt {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.8px;
+    color: #BAE6FD;
+    background: #070B14;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .scene-block {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .scene-bar {
+    background: #080D18;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--cream);
+    border-bottom: 1px solid var(--line);
+  }
+  .cat-badge {
+    background: #0284C7;
+    color: #fff;
+    font-size: 10.5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 10px 0 12px;
+  }
+  .slot {
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .slot .t { font-weight: 800; color: var(--cyan); font-size: 12px; }
+  .slot .n { font-weight: 700; color: var(--cream); font-size: 13.5px; margin: 2px 0; }
+  .slot .d { font-size: 11.8px; color: var(--muted); }
+  video {
+    width: 100%;
+    max-height: 360px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #05080F;
+    margin-top: 8px;
+  }
+  .note {
+    background: rgba(251, 191, 36, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    color: #FDE68A;
+    font-size: 12.2px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-top: 8px;
+  }
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+  .ba-box {
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 12.8px;
+  }
+  .ba-box.before { border-color: rgba(248, 113, 113, 0.45); }
+  .ba-box.after { border-color: rgba(52, 211, 153, 0.5); }
+  details {
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 10px 14px;
+    margin-top: 8px;
+  }
+  summary { cursor: pointer; font-weight: 700; color: var(--cream); font-size: 13.2px; }
+  details p { margin: 7px 0 0; font-size: 12.8px; color: #CBD5E1; }
+  pre {
+    background: #070B14;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    font-size: 11.8px;
+    color: #BAE6FD;
+    margin: 8px 0 0;
+  }
+  @media (max-width: 760px) {
+    .timeline, .ba { grid-template-columns: 1fr; }
+    .nav-pills { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="pill">CODYSSEY 2-1</span>
+    <h1>BLUEOUT 10초 광고 · 심사 발표 올인원</h1>
+  </div>
+  <nav class="nav-pills">
+    <a href="#c1">01 정체성</a>
+    <a href="#c2">02 영상·구조</a>
+    <a href="#c3">03 씬 1~4</a>
+    <a href="#c4">04 수정전후</a>
+    <a href="#c5">05 도구·기록</a>
+    <a href="#c6">06 Q&amp;A</a>
+  </nav>
+  <div class="controls">
+    <span class="timer" id="timer">00:00 / 02:00</span>
+    <button class="primary" id="startBtn" onclick="toggleTimer()">타이머 시작</button>
+    <button onclick="resetTimer()">초기화</button>
+  </div>
+</header>
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+<main>
+  <section class="intro">
+    <p>이 <strong>HTML 하나에</strong> 심사기준 6개·전체 데이터(정체성·씬 10개 필드·프롬프트 원문·수정 전후·도구 목록·작업 기록)·발표 대본을 전부 넣었습니다. PDF를 왔다 갔다 하지 않고 이 화면만 공유하며 진행하시면 됩니다.</p>
+    <span class="status-chip" id="checkCount">0 / 6 완료</span>
+  </section>
+
+  <!-- 01 -->
+  <article class="card" id="c1">
+    <div class="card-head">
+      <div class="head-left">
+        <input class="chk" type="checkbox" onchange="updateProgress(this, 'c1')" />
+        <div>
+          <span class="step-num">심사기준 01 · 약 20초</span>
+          <h2 class="card-title">[서비스 정체성] 전체 데이터</h2>
+        </div>
+      </div>
+      <span class="tag">PDF 1쪽 동일 데이터</span>
+    </div>
+    <div class="card-body">
+      <div class="script-box">
+        “<strong>BLUEOUT</strong>은 PC 브라우저에서 바로 달리고 iPhone QR 3D 자이로로 조종하는 3D 전투기 레이싱 게임입니다. 캠페인 목표는 <strong>전환</strong>(광고 시청 후 <code>pvqgames.com</code> 라이브 데모 플레이)이며, 어두운 화면·크림색 워드마크·딥 잉크 Game OS 톤으로 짧고 강렬하게 잡았습니다.”
+      </div>
+      <table>
+        <tr><th>서비스 이름</th><td><strong>BLUEOUT</strong> (<code>pvqgames.com</code>)</td></tr>
+        <tr><th>한 줄 소개</th><td>PC 브라우저에서 바로 달리고 iPhone QR 3D 자이로로 조종하는 3D 전투기 레이싱 게임.</td></tr>
+        <tr><th>톤앤매너</th><td>WipEout식 속도감과 Ace Combat식 교전의 긴장감을 크림색 워드마크(<code>#F3EFE6</code> / <code>#FAF6EE</code>)와 딥 잉크(<code>#0C1220</code>) Game OS 스타일로 짧고 강렬하게 전달. 내레이션은 과장 없는 평서형 영어 톤 유지.</td></tr>
+        <tr><th>대상 고객</th><td>별도 설치·계정 없이 PC와 스마트폰만으로 즉각적인 속도감과 전투 레이싱을 경험하고 싶은 게이머.</td></tr>
+        <tr><th>차별점 (USP)</th><td><code>Sky</code>(조준) · <code>Hydro-Skim</code>(최고속·수냉 재장전) · <code>Wave-Dive</code>(추적 회피·<code>Air Breach</code>) 3단 공간 레이싱 + 무설치 iPhone QR 3D 자이로 조종.</td></tr>
+        <tr><th>캠페인 목표 · 메시지</th><td><strong>전환</strong> — 하늘에서 록온하고, 물속으로 숨고, QR 하나로 폰을 조종기 삼아 지금 바로 달린다.</td></tr>
+      </table>
+      <div class="note"><strong>참고 (과제 대상 안내):</strong> 원문은 통합 미션의 여행지 추천 웹 서비스를 명시합니다. 실제 진행 중인 <code>BLUEOUT / pvqgames.com</code> 적용의 인정 여부는 평가 기준에 따라 별도 확인이 필요합니다.</div>
+    </div>
+  </article>
+
+  <!-- 02 -->
+  <article class="card" id="c2">
+    <div class="card-head">
+      <div class="head-left">
+        <input class="chk" type="checkbox" onchange="updateProgress(this, 'c2')" />
+        <div>
+          <span class="step-num">심사기준 02 · 약 20초</span>
+          <h2 class="card-title">스토리라인 구조 &amp; [최종 영상 파일 정보]</h2>
+        </div>
+      </div>
+      <span class="tag">가치 전달 구조 · 10.00초</span>
+    </div>
+    <div class="card-body">
+      <div class="script-box">
+        “<strong>가치 전달 구조</strong>입니다. 78.7초 원본 트레일러에서 격납고 5기체 소개, 1인칭 무전, 2027 Steam 로드맵 상세는 정보 과밀을 막기 위해 빼고, <strong>훅 2초 → 3단 공간 2초 → QR 자이로 3초 → 브랜드·URL 엔딩 3초</strong>로 압축했습니다.”
+      </div>
+      <div class="timeline">
+        <div class="slot"><div class="t">0.00–2.00초 (2초)</div><div class="n">씬 1 · 훅</div><div class="d">추월 + AIR BREACH! (원본 00:00–00:02)</div></div>
+        <div class="slot"><div class="t">2.00–4.00초 (2초)</div><div class="n">씬 2 · 3단 공간</div><div class="d">Hydro-Skim → Wave-Dive (원본 00:26–00:28)</div></div>
+        <div class="slot"><div class="t">4.00–7.00초 (3초)</div><div class="n">씬 3 · QR 자이로</div><div class="d">가로 폰 실사용 조종 (원본 00:52–00:55)</div></div>
+        <div class="slot"><div class="t">7.00–10.00초 (3초)</div><div class="n">씬 4 · 브랜드/CTA</div><div class="d">BLUEOUT · pvqgames.com (원본 01:12–01:15)</div></div>
+      </div>
+      <table>
+        <tr><th>파일명</th><td><code>광고_BLUEOUT.mp4</code> (생성 완료 · <strong>7.14 MiB</strong> · GitHub 웹 25MB 제한 통과)</td></tr>
+        <tr><th>길이 · 해상도 · FPS</th><td><strong>10.00초</strong> (300프레임, 5~10초 충족) · <strong>1920×1080</strong> (16:9, 짧은 변 720px 이상) · <strong>30fps</strong> · H.264 / AAC</td></tr>
+        <tr><th>브랜드 노출 구간</th><td><strong>7.00–10.00초 (마지막 3.00초)</strong> — <code>BLUEOUT</code> 워드마크, <code>pvqgames.com</code>, 라이브 데모 CTA</td></tr>
+        <tr><th>10초 제외 장면 기준</th><td>3D 피트 격납고 5기체 소개(<code>00:07–00:14</code>), 1인칭 조종석 무전(<code>00:38–00:48</code>), 2027 Steam 로드맵 상세 제외 → 핵심 재미·QR 자이로·접속 CTA에만 집중</td></tr>
+        <tr><th>원본 트레일러</th><td><code>BLUEOUT-Unity-Fellowship-2026-Trailer.mp4</code> (78.7초, 1080p30, 198MB · YouTube: <code>https://youtu.be/wXSMgzrpHtA</code>)</td></tr>
+      </table>
+      <span class="sub-label">영상 미리보기 (광고_BLUEOUT.mp4 · 10.00초)</span>
+      <video controls preload="metadata" src="광고_BLUEOUT.mp4"></video>
+    </div>
+  </article>
+
+  <!-- 03 -->
+  <article class="card" id="c3">
+    <div class="card-head">
+      <div class="head-left">
+        <input class="chk" type="checkbox" onchange="updateProgress(this, 'c3')" />
+        <div>
+          <span class="step-num">심사기준 03 · 약 30초</span>
+          <h2 class="card-title">씬별 스토리보드 전체 (10개 필수 필드 + 프롬프트 원문)</h2>
+        </div>
+      </div>
+      <span class="tag">카테고리 4건 표기</span>
+    </div>
+    <div class="card-body">
+      <div class="script-box">
+        “4개 씬 모두 10개 필수 필드와 카테고리(<code>오디오/영상/이미지 생성</code>)를 기록했습니다. 입력 프롬프트 원문과 출력 요약, 파일명까지 아래 표에서 바로 확인하실 수 있습니다.”
+      </div>
+
+      <!-- Scene 1 -->
+      <div class="scene-block">
+        <div class="scene-bar"><span>[씬 1] 훅 — 추월과 수중 돌파 (AIR BREACH!)</span><span class="cat-badge">오디오 생성</span></div>
+        <table style="margin:0">
+          <tr><th>씬 번호 · 길이</th><td>1 · 2.00초 (0.00–2.00초 / 원본 <code>00:00–00:02</code>)</td></tr>
+          <tr><th>목표 메시지</th><td>첫 2초 안에 전투기 레이싱의 속도감과 수중 돌파(<code>AIR BREACH</code>) 쾌감을 각인한다.</td></tr>
+          <tr><th>화면 구성</th><td><code>P8→P3/P4</code> 추월 주행 직후 수면 위로 솟구치는 <code>AIR BREACH!</code> 1.0x 실제 플레이 컷. 상단 <code>LIVE DEMO · 1.0x REAL-TIME</code> 배지.</td></tr>
+          <tr><th>내레이션</th><td>"Lock missiles in the sky. Dive underwater to break the lock."</td></tr>
+          <tr><th>사용 도구 · 목적</th><td>텍스트(기획/문안) + 영상/오디오(1.0x 캡처 + ElevenLabs VO + 디지털 SFX). 첫 프레임 이탈 방지 및 장르 즉시 전달.</td></tr>
+          <tr><th>입력 프롬프트 원문</th><td><pre class="prompt">Concise, grounded English trailer voiceover, plain-spoken confident tone, crisp pacing: "Lock missiles in the sky. Dive underwater to break the lock."</pre></td></tr>
+          <tr><th>출력 결과 요약</th><td>단단한 훅 내레이션과 수중 돌파 SFX를 동기화해 첫 컷 몰입감을 확보했다.</td></tr>
+          <tr><th>생성 결과 파일명</th><td><code>blueout_s01_hook_v1.mp4</code> (원본 트레일러 00:00–00:02 발췌)</td></tr>
+        </table>
+      </div>
+
+      <!-- Scene 2 -->
+      <div class="scene-block">
+        <div class="scene-bar"><span>[씬 2] 3단 공간 메커니즘 — Hydro-Skim · Wave-Dive</span><span class="cat-badge">영상 생성</span></div>
+        <table style="margin:0">
+          <tr><th>씬 번호 · 길이</th><td>2 · 2.00초 (2.00–4.00초 / 원본 <code>00:26–00:28</code>)</td></tr>
+          <tr><th>목표 메시지</th><td>하늘·수면·수중을 오가는 전략적 레이싱이 핵심 루프다.</td></tr>
+          <tr><th>화면 구성</th><td>경쟁 기체가 보이는 수면 질주(<code>HYDRO-SKIM · RESUPPLY</code>)와 잠수 회피(<code>WAVE-DIVE · DODGE</code>) 전환 + 키네틱 배지.</td></tr>
+          <tr><th>내레이션</th><td>"Skim the waves to reload, dive to break pursuit." (또는 SFX 포켓 유지)</td></tr>
+          <tr><th>사용 도구 · 목적</th><td>텍스트(배지·구성) + 이미지/모션(Game OS 오버레이) + 영상/오디오(1.0x 캡처 + 디지털 SFX). 2초 내 3-Domain 구조 직관 전달.</td></tr>
+          <tr><th>입력 프롬프트 원문</th><td><pre class="prompt">Show pack racing transitions between HYDRO-SKIM (speed and water-cooled resupply) and WAVE-DIVE (dodge incoming locks) at strict 1.0x real speed with rivals clearly in frame and zero out-of-bounds warnings.</pre></td></tr>
+          <tr><th>출력 결과 요약</th><td><code>8/8</code> 최하위 컷과 이탈 경고를 제외하고 경쟁 기체와 물보라·잠수 전환이 또렷한 구간을 채택했다.</td></tr>
+          <tr><th>생성 결과 파일명</th><td><code>blueout_s02_domains_v1.mp4</code> (원본 트레일러 00:26–00:28 발췌)</td></tr>
+        </table>
+      </div>
+
+      <!-- Scene 3 -->
+      <div class="scene-block">
+        <div class="scene-bar"><span>[씬 3] 차별점 — 무설치 iPhone QR 3D 자이로 조종</span><span class="cat-badge">이미지 생성</span></div>
+        <table style="margin:0">
+          <tr><th>씬 번호 · 길이</th><td>3 · 3.00초 (4.00–7.00초 / 원본 <code>00:52–00:55</code>)</td></tr>
+          <tr><th>목표 메시지</th><td>별도 앱 설치 없이 QR 하나로 스마트폰을 3D 자이로 조종기로 쓸 수 있다.</td></tr>
+          <tr><th>화면 구성</th><td>가로 스마트폰 기울임 조작과 큰 화면 기체 움직임이 동시에 보이는 클린 랜드스케이프 컷. 현장 마이크 음소거(<code>-inf</code>) 및 <code>PHONE = 3D GYRO (ZERO INSTALL)</code> 배지.</td></tr>
+          <tr><th>내레이션</th><td>"Scan one QR to steer with your phone's 3D gyro—zero install."</td></tr>
+          <tr><th>사용 도구 · 목적</th><td>텍스트(문안·자막) + 영상(실사용 가로 자이로 컷 합성) + 오디오(ElevenLabs VO). 무설치 QR 조종 차별점을 실제 동작으로 증명.</td></tr>
+          <tr><th>입력 프롬프트 원문</th><td><pre class="prompt">Clean comic-ink Game OS badge overlay on Soft Stone (#F3EFE6) and Deep Ink (#0C1220) with hard shadow: "PHONE = 3D GYRO (ZERO INSTALL)". Keep clear of bottom HUD buttons and avoid giant QR blur blobs.</pre></td></tr>
+          <tr><th>출력 결과 요약</th><td>세로 안내 문구·버튼 잘림 없이 가로 폰 버튼이 모두 보이게 크롭을 조정하고 VO 타이밍을 맞췄다.</td></tr>
+          <tr><th>생성 결과 파일명</th><td><code>blueout_s03_gyro_v1.mp4</code> (원본 트레일러 00:52–00:55 발췌)</td></tr>
+        </table>
+      </div>
+
+      <!-- Scene 4 -->
+      <div class="scene-block">
+        <div class="scene-bar"><span>[씬 4] 브랜드 엔딩 카드 &amp; 행동 유도 CTA</span><span class="cat-badge">이미지 생성</span></div>
+        <table style="margin:0">
+          <tr><th>씬 번호 · 길이</th><td>4 · 3.00초 (7.00–10.00초 / 원본 <code>01:12–01:15</code>)</td></tr>
+          <tr><th>목표 메시지</th><td>게임 이름(<code>BLUEOUT</code>)과 접속 주소(<code>pvqgames.com</code>)를 기억하고 즉시 플레이하게 만든다.</td></tr>
+          <tr><th>화면 구성</th><td>Soft Stone(<code>#F3EFE6</code>) · Deep Ink(<code>#0C1220</code>) Game OS 엔드 카드 위 공식 <code>blueout-wordmark.png</code>, <code>pvq-logo.svg</code>, <code>pvqgames.com/?lang=en</code> 및 <code>PLAY LIVE DEMO</code> 표시.</td></tr>
+          <tr><th>내레이션</th><td>"Play the live demo now at pvqgames.com."</td></tr>
+          <tr><th>사용 도구 · 목적</th><td>이미지(공식 워드마크·엔드 카드) + 오디오(ElevenLabs VO + 터빈/임팩트 엔딩 SFX). 마지막 3초를 브랜드·URL·CTA에 배정.</td></tr>
+          <tr><th>입력 프롬프트 원문</th><td><pre class="prompt">Official BLUEOUT Game OS end card using blueout-wordmark.png and pvq-logo.svg on Soft Stone (#F3EFE6) and Deep Ink (#0C1220) framing with clean hard shadow, prominent URL "pvqgames.com/?lang=en", and crisp arcade-racing contrast. No extra clutter or watermark.</pre></td></tr>
+          <tr><th>출력 결과 요약</th><td>7.00–10.00초 구간 내내 브랜드명, 워드마크, 접속 주소가 안정적으로 노출되도록 고정 배치했다.</td></tr>
+          <tr><th>생성 결과 파일명</th><td><code>blueout_s04_endcard_v1.png</code> · <code>광고_BLUEOUT.mp4</code> (7.00–10.00초)</td></tr>
+        </table>
+      </div>
+    </div>
+  </article>
+
+  <!-- 04 -->
+  <article class="card" id="c4">
+    <div class="card-head">
+      <div class="head-left">
+        <input class="chk" type="checkbox" onchange="updateProgress(this, 'c4')" />
+        <div>
+          <span class="step-num">심사기준 04 · 약 25초</span>
+          <h2 class="card-title">프롬프트 수정 전후 기록 (원문 포함)</h2>
+        </div>
+      </div>
+      <span class="tag">11-4-1-2 → BLUEOUT</span>
+    </div>
+    <div class="card-body">
+      <div class="script-box">
+        “기존 <code>11-4-1-2</code> 도형 시안은 속도감과 조작 피드백이 약해서, 실제 Unity 6.3 1.0x 플레이 영상과 가로 폰 자이로 클린 컷으로 바꾸고 현장 마이크 잡음을 <code>-inf</code>로 제거했습니다.”
+      </div>
+      <div class="ba">
+        <div class="ba-box before">
+          <span class="sub-label" style="color:var(--red);margin-top:0">수정 전 지시 원문</span>
+          <pre class="prompt">"옮기기는 폰 조작 화면이랑 쟁반이 공 받는 게 같이 보이게" (Swift 도형 기반 단순 애니메이션)</pre>
+          <p style="margin:8px 0 0;color:#CBD5E1"><strong>문제점:</strong> 도형 기반 초기 시안이라 실제 게임의 속도감·타격감·그래픽 완성도가 전달되지 않았고, 21초 시안에서는 폰 화면이 로고에 머물러 조작 피드백이 흐렸다.</p>
+        </div>
+        <div class="ba-box after">
+          <span class="sub-label" style="color:var(--green);margin-top:0">수정 후 지시 원문</span>
+          <pre class="prompt">"Clean landscape horizontal phone steering &amp; Wave-Dive footage (wider unclipped crop, all buttons visible, zero portrait Korean orientation prompt, zero giant QR blur blob), room mic muted (-inf), paired with crisp 1.0x real-speed gameplay and kinetic badge PHONE = 3D GYRO (ZERO INSTALL)."</pre>
+          <p style="margin:8px 0 0;color:#CBD5E1"><strong>결과 및 이유:</strong> 실제 Unity 6.3 WebGL2(60 FPS, 17.4 MiB) 플레이 영상과 가로 폰 자이로 컷을 조합해 신뢰도와 시각 완성도를 높이고, 잡음 제거와 VO 포켓 분리로 사운드 선명도를 확보했다.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 05 -->
+  <article class="card" id="c5">
+    <div class="card-head">
+      <div class="head-left">
+        <input class="chk" type="checkbox" onchange="updateProgress(this, 'c5')" />
+        <div>
+          <span class="step-num">심사기준 05 · 약 25초</span>
+          <h2 class="card-title">사용 도구 4종 · 파일명 규칙 · 작업 기록 전체</h2>
+        </div>
+      </div>
+      <span class="tag">약관·안전 점검 포함</span>
+    </div>
+    <div class="card-body">
+      <span class="sub-label" style="margin-top:0">사용 도구 목록 및 사용 조건</span>
+      <table class="tbl-wide">
+        <thead><tr><th style="width:16%">구분</th><th style="width:28%">도구</th><th>용도 및 사용 조건 확인</th></tr></thead>
+        <tbody>
+          <tr><td><strong>텍스트 생성</strong></td><td>Gemini / Codex</td><td>스토리보드 구조, 씬별 목표 메시지, 영어 VO 대본, 키네틱 배지 카피 작성</td></tr>
+          <tr><td><strong>이미지 생성</strong></td><td>Game OS 에셋 + ImageGen</td><td>공식 <code>blueout-wordmark.png</code>, <code>pvq-logo.svg</code>, 오버레이 배지·엔드 카드 구성</td></tr>
+          <tr><td><strong>영상 생성/통합</strong></td><td>Unity 6.3 1.0x 캡처 + ffmpeg</td><td>1080p30 실플레이 4구간 추출 및 10.00초 MP4 통합 (유료 스톡 미사용)</td></tr>
+          <tr><td><strong>오디오 생성</strong></td><td>ElevenLabs + Web Audio SFX</td><td>영어 간결 VO 생성 및 타격·추진음 믹싱 *(상업 이용 전 라이선스 조건 확인 필요)*</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:12.6px;color:#CBD5E1;margin:6px 0 12px">
+        • <strong>파일명 규칙:</strong> 소재는 <code>서비스명_씬번호_역할_버전.확장자</code> (예: <code>blueout_s03_gyro_v1.mp4</code>), 최종 제출본은 <code>스토리보드_BLUEOUT.pdf</code>, <code>광고_BLUEOUT.mp4</code>로 구분.<br />
+        • <strong>안전·윤리 점검:</strong> 실존 인물·타사 상표를 생성 대상으로 사용하지 않았고, 외부 유료 스톡이나 불필요한 인물 촬영본은 넣지 않았다.
+      </p>
+
+      <span class="sub-label">작업 기록 (작업 하나당 한 항목)</span>
+      <table class="tbl-wide">
+        <thead><tr><th style="width:18%">일시</th><th>작업 내용</th></tr></thead>
+        <tbody>
+          <tr><td><code>12-19 04:24</code></td><td>Unity Fellowship #44 제출용 <code>BLUEOUT-Unity-Fellowship-2026-Trailer.mp4</code> (78.7초, 1080p30) 완성 및 YouTube 일부 공개 업로드 확인.</td></tr>
+          <tr><td><code>12-20 13:22</code></td><td>Codyssey 2-1 과제 규격(5~10초 이내 MP4, 스토리보드 PDF, 씬별 10개 필드, 수정 전후) 대조 점검.</td></tr>
+          <tr><td><code>12-20 13:33</code></td><td>기존 <code>11-4-1-2</code> 도형 시안 대신 고화질 <code>BLUEOUT</code> 트레일러를 2-1 제출본으로 전환하기로 결정.</td></tr>
+          <tr><td><code>12-20 13:35</code></td><td>78.7초 원본에서 핵심 4구간(훅 2초 + 3단 공간 2초 + QR 자이로 3초 + 브랜드 엔드카드 3초 = 10.00초)을 선정하고 제외 기준 문서화.</td></tr>
+          <tr><td><code>12-20 13:36</code></td><td><code>스토리보드_BLUEOUT.md</code> 작성 및 <code>스토리보드_BLUEOUT.pdf</code>(4쪽) 생성.</td></tr>
+          <tr><td><code>12-20 14:35</code></td><td>로컬 <code>ffmpeg</code>로 <code>광고_BLUEOUT.mp4</code>(10.00초, 300프레임, 1920×1080, 30fps, H.264/AAC, 7.14 MiB) 추출 완료.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <!-- 06 -->
+  <article class="card" id="c6">
+    <div class="card-head">
+      <div class="head-left">
+        <input class="chk" type="checkbox" onchange="updateProgress(this, 'c6')" />
+        <div>
+          <span class="step-num">심사기준 06 · Q&amp;A 대비</span>
+          <h2 class="card-title">예상 질문 바로 답하기 &amp; 10초 MP4 추출 명령어</h2>
+        </div>
+      </div>
+      <span class="tag">클릭해서 펼치기</span>
+    </div>
+    <div class="card-body">
+      <details>
+        <summary>Q. 과제 원문은 ‘여행지 추천 웹 서비스’인데 왜 BLUEOUT인가요?</summary>
+        <p>A. 실제 운영·제출 중인 <code>pvqgames.com</code>(BLUEOUT)을 소개하는 데 결과를 이어 쓰고 싶어 대상을 선택했고, 원문과 다른 점은 PDF 1쪽과 이 화면에 그대로 명시했습니다.</p>
+      </details>
+      <details>
+        <summary>Q. 왜 78.7초 원본이 아니라 10초로 잘랐나요?</summary>
+        <p>A. 과제 규격이 5~10초 이내 MP4이고 GitHub 용량 제한(웹 25MB / Git 100MB) 때문에 198MB 원본은 업로드 자체가 안 됩니다. 핵심 4구간만 정확히 10.00초로 추출했습니다.</p>
+      </details>
+      <details>
+        <summary>Q. 10초로 자를 때 넣지 않은 장면은 무엇이고 왜 뺐나요?</summary>
+        <p>A. 3D 피트 격납고 5기체 소개, 1인칭 조종석 무전, 2027 Steam 로드맵 상세를 뺐습니다. 10초 안에 다 넣으면 메시지가 흐려져서 핵심 게임 루프·QR 자이로·URL CTA만 남겼습니다.</p>
+      </details>
+      <details>
+        <summary>Q. ElevenLabs 상업 이용 조건은 확인했나요?</summary>
+        <p>A. 현재는 학습·평가용 제출본이며, 실제 광고 공개 및 상업 이용 전 유료 플랜/라이선스 조건을 확인해야 하는 항목으로 도구 표에 명시해 두었습니다.</p>
+      </details>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+        <span class="sub-label" style="margin:0">Downloads 원본 → 광고_BLUEOUT.mp4 (10.00초 추출 명령어)</span>
+        <button class="primary" onclick="copyCmd(this)">명령어 복사</button>
+      </div>
+      <pre id="ffmpegCmd">ffmpeg -y -i /Users/sunho/Downloads/BLUEOUT-Unity-Fellowship-2026-Trailer.mp4 \
+  -filter_complex "[0:v]trim=0:2,setpts=PTS-STARTPTS[v0];[0:a]atrim=0:2,asetpts=PTS-STARTPTS[a0];[0:v]trim=26:28,setpts=PTS-STARTPTS[v1];[0:a]atrim=26:28,asetpts=PTS-STARTPTS[a1];[0:v]trim=52:55,setpts=PTS-STARTPTS[v2];[0:a]atrim=52:55,asetpts=PTS-STARTPTS[a2];[0:v]trim=72:75,setpts=PTS-STARTPTS[v3];[0:a]atrim=72:75,asetpts=PTS-STARTPTS[a3];[v0][a0][v1][a1][v2][a2][v3][a3]concat=n=4:v=1:a=1[v][a]" \
+  -map "[v]" -map "[a]" -c:v libx264 -crf 20 -r 30 -c:a aac \
+  /Users/sunho/Desktop/codyssey/missions/2-1-blueout/광고_BLUEOUT.mp4</pre>
+    </div>
+  </article>
+</main>
+
+<script>
+  let seconds = 0, timerId = null;
+  function fmt(s) {
+    return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')} / 02:00`;
+  }
+  function toggleTimer() {
+    const btn = document.getElementById('startBtn');
+    if (timerId) { clearInterval(timerId); timerId = null; btn.textContent = '계속'; }
+    else {
+      timerId = setInterval(() => { seconds++; document.getElementById('timer').textContent = fmt(seconds); }, 1000);
+      btn.textContent = '일시정지';
+    }
+  }
+  function resetTimer() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    seconds = 0; document.getElementById('timer').textContent = fmt(0);
+    document.getElementById('startBtn').textContent = '타이머 시작';
+  }
+  function updateProgress(chk, cardId) {
+    document.getElementById(cardId).classList.toggle('done', chk.checked);
+    const all = document.querySelectorAll('.chk');
+    const done = document.querySelectorAll('.chk:checked').length;
+    document.getElementById('progressBar').style.width = `${(done / all.length) * 100}%`;
+    document.getElementById('checkCount').textContent = `${done} / ${all.length} 완료`;
+  }
+  function copyCmd(btn) {
+    navigator.clipboard.writeText(document.getElementById('ffmpegCmd').innerText).then(() => {
+      const old = btn.textContent; btn.textContent = '복사 완료!';
+      setTimeout(() => btn.textContent = old, 1400);
+    });
+  }
+</script>
+</body>
+</html>

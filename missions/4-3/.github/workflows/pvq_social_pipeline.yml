@@ -1,0 +1,72 @@
+name: PVQ Social Content Pipeline
+
+on:
+  push:
+    paths:
+      - "devlog/*.md"
+  workflow_dispatch:
+    inputs:
+      source_file:
+        description: "입력 개발로그 경로 (비워두면 수동 주제 사용)"
+        required: false
+        default: "devlog/2026-12-16.md"
+      manual_topic:
+        description: "수동 주제 입력 (source_file 대신 사용 시)"
+        required: false
+        default: ""
+      tone_mode:
+        description: "생성 톤 버전 (A: 친근한 인디 개발자 / B: 수치·엔지니어링 전문가 / both)"
+        required: true
+        type: choice
+        options:
+          - both
+          - A
+          - B
+        default: both
+      generate_image:
+        description: "AI 대표 이미지 생성 여부"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  generate_social_assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install minimal dependencies
+        run: |
+          pip install --quiet google-auth google-api-python-client
+
+      - name: Run social content generator
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          INPUT_SOURCE_FILE: ${{ github.event.inputs.source_file }}
+          INPUT_MANUAL_TOPIC: ${{ github.event.inputs.manual_topic }}
+          INPUT_TONE_MODE: ${{ github.event.inputs.tone_mode || 'both' }}
+          INPUT_GENERATE_IMAGE: ${{ github.event.inputs.generate_image || 'false' }}
+        run: |
+          python3 pipeline/generate_social.py \
+            --source "${INPUT_SOURCE_FILE}" \
+            --topic "${INPUT_MANUAL_TOPIC}" \
+            --tone "${INPUT_TONE_MODE}" \
+            --output-dir "결과물" \
+            $( [ "$INPUT_GENERATE_IMAGE" = "true" ] && echo "--generate-image" || true )
+
+      - name: Upload generated artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pvq-social-outputs-${{ github.run_id }}
+          path: 결과물/
