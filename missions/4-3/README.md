@@ -56,6 +56,7 @@ python3 pipeline/generate_social.py \
 - [x] 프롬프트 템플릿 및 수정 과정 기록(`프롬프트템플릿.md`) 작성
 - [x] 보너스 1 A/B 테스트 비교 분석(`결과물/AB테스트_비교.md`) 작성
 - [x] 코랩 세션 리포트 사전 과제(2장, 3-1 표) 작성
-- [ ] 전용 Google Sheets 생성 → GitHub Secrets 연동 실행 → 보기 권한 링크 삽입 및 `결과물/협업도구페이지.png` 캡처 추가
+- [x] 전용 Google Sheets 생성, 보기 링크 삽입 및 `결과물/협업도구페이지.png` 캡처 추가
+- [ ] GitHub Secrets 연동 실실행 (`GEMINI_API_KEY`, `GOOGLE_SHEET_ID`, `GOOGLE_SERVICE_ACCOUNT_JSON` — 현재 드라이런·초안·시트 구성 완료)
 - [ ] GitHub 웹 저장소 업로드(키·토큰·이메일 노출 여부 최종 점검)
 - [ ] 코랩 세션 진행 후 `코랩세션리포트.md` 3-2~6장 완성 및 제출
