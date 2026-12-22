@@ -4,6 +4,7 @@ Codyssey 학습 미션의 기획서, 결과물, 기록과 검증 근거를 미�
 
 ## 미션 기록
 
+- [미션 4-3: AI 기반 소셜 미디어 콘텐츠 자동 생성](missions/4-3/README.md) — [코랩 세션 리포트](missions/4-3/코랩세션리포트.md) · [발표 슬라이드](missions/4-3/심사발표_가이드_수정본.html)
 - [11/4 1-2: pvqgames.com 10초 소개 광고](missions/11-4-1-2/README.md) — 제출 준비 완료
 - [11/4 1-1: Dogfight 모듈 기반 3D 전투기 레이싱 기획](missions/11-4-1-1/README.md) — 과업 정의 진행 중
 - [미션 1-1: 영화 티어리스트](missions/1-1/README.md)
