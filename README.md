@@ -4,8 +4,8 @@ Codyssey 학습 미션의 기획서, 결과물, 기록과 검증 근거를 미�
 
 ## 미션 기록
 
-- [미션 4-3: AI 기반 소셜 미디어 콘텐츠 자동 생성](missions/4-3/README.md) — [코랩 세션 리포트](missions/4-3/코랩세션리포트.md) · [발표 슬라이드](missions/4-3/심사발표_가이드_수정본.html)
-- [미션 2-1 (BLUEOUT): 10초 소개 광고 스토리보드·영상](missions/2-1-blueout/스토리보드_BLUEOUT.md) — [발표 가이드](missions/2-1-blueout/심사발표_가이드.html) · [PDF](missions/2-1-blueout/스토리보드_BLUEOUT.pdf)
+- [미션 4-3: AI 기반 소셜 미디어 콘텐츠 자동 생성](missions/4-3/README.md) — [코랩 세션 리포트](missions/4-3/코랩세션리포트.md) · [발표 슬라이드(웹 보기)](https://qoal1201.github.io/codyssey/missions/4-3/%EC%8B%AC%EC%82%AC%EB%B0%9C%ED%91%9C_%EA%B0%80%EC%9D%B4%EB%93%9C_%EC%88%98%EC%A0%95%EB%B3%B8.html)
+- [미션 2-1 (BLUEOUT): 10초 소개 광고 스토리보드·영상](missions/2-1-blueout/스토리보드_BLUEOUT.md) — [발표 가이드(웹 보기)](https://qoal1201.github.io/codyssey/missions/2-1-blueout/%EC%8B%AC%EC%82%AC%EB%B0%9C%ED%91%9C_%EA%B0%80%EC%9D%B4%EB%93%9C.html) · [PDF](missions/2-1-blueout/스토리보드_BLUEOUT.pdf)
 - [11/4 1-2: pvqgames.com 10초 소개 광고](missions/11-4-1-2/README.md) — 제출 준비 완료
 - [11/4 1-1: Dogfight 모듈 기반 3D 전투기 레이싱 기획](missions/11-4-1-1/README.md) — 과업 정의 진행 중
 - [미션 1-1: 영화 티어리스트](missions/1-1/README.md)
@@ -22,6 +22,7 @@ Codyssey 학습 미션의 기획서, 결과물, 기록과 검증 근거를 미�
 
 ## 공개 페이지
 
+- [미션 4-3 발표 슬라이드](https://qoal1201.github.io/codyssey/missions/4-3/%EC%8B%AC%EC%82%AC%EB%B0%9C%ED%91%9C_%EA%B0%80%EC%9D%B4%EB%93%9C_%EC%88%98%EC%A0%95%EB%B3%B8.html)
 - [Codyssey 미션 1-1 결과물](https://qoal1201.github.io/codyssey/missions/1-1/)
 - [영화 A 초안](https://qoal1201.github.io/codyssey/missions/1-1/%EC%98%81%ED%99%94_A_%EC%B4%88%EC%95%88.html)
 - [영화 B 초안](https://qoal1201.github.io/codyssey/missions/1-1/%EC%98%81%ED%99%94_B_%EC%B4%88%EC%95%88.html)
