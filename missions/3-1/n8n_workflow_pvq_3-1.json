@@ -1,0 +1,236 @@
+{
+  "name": "PVQ ZERO HORIZON 피드백 자동 분류 (Codyssey 3-1)",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1dH7TLqzByuvwRVRy1SczdPnQ2a2tye8SPK3iravH89o",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "설문지 응답 시트1",
+          "mode": "name"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "id": "node-trigger-sheets",
+      "name": "Google Sheets 새 응답 감지",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [{ text: \"너는 게임 'ZERO HORIZON (pvqgames.com)'의 피드백 분류 도우미다.\\n아래 사용자 피드백을 읽고 반드시 순수 JSON 객체 하나만 반환하라. (코드블록, 설명 문장 금지)\\n\\n분류 기준:\\n- category: 버그, 밸런스, 제안, 칭찬 중 하나\\n- urgency: 게임 진행 불가/접속 불가/연결 끊김은 높음, 수치·밸런스 의견은 보통, 기능 제안·칭찬은 낮음\\n- summary: 핵심 내용을 한국어 한 문장(50자 이내)으로 요약\\n\\n출력 형식:\\n{\\\"category\\\": \\\"...\\\", \\\"urgency\\\": \\\"...\\\", \\\"summary\\\": \\\"...\\\"}\\n\\n피드백 원문:\\n\" + ($json['내용'] || '') }] }], generationConfig: { temperature: 0.2 } }) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "node-gemini-classify",
+      "name": "Gemini AI 분류",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.candidates?.[0]?.content?.parts?.[0]?.text || '{}';\nconst cleaned = raw.replace(/```json|```/g, '').trim();\nlet parsed = { category: '미분류', urgency: '보통', summary: cleaned.slice(0, 50) };\ntry {\n  parsed = JSON.parse(cleaned);\n} catch (e) {\n  // 파싱 실패 시 기본값 유지\n}\nconst src = $('Google Sheets 새 응답 감지').first().json;\nreturn [{\n  json: {\n    timestamp: src['타임스탬프'] || new Date().toISOString(),\n    test_id: src['테스트 ID'] || '',\n    user_type: src['피드백 유형'] || '',\n    device: src['기기·환경'] || '',\n    content: src['내용'] || '',\n    category: parsed.category || '미분류',\n    urgency: parsed.urgency || '보통',\n    summary: parsed.summary || '',\n    route: parsed.urgency === '높음' ? '긴급_Gmail알림' : '일반_시트기록'\n  }\n}];"
+      },
+      "id": "node-parse-json",
+      "name": "JSON 파싱 및 데이터 정리",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1dH7TLqzByuvwRVRy1SczdPnQ2a2tye8SPK3iravH89o",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "피드백_정리",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "접수시각": "={{ $json.timestamp }}",
+            "테스트ID": "={{ $json.test_id }}",
+            "사용자선택유형": "={{ $json.user_type }}",
+            "기기환경": "={{ $json.device }}",
+            "원문내용": "={{ $json.content }}",
+            "AI유형": "={{ $json.category }}",
+            "AI긴급도": "={{ $json.urgency }}",
+            "AI요약": "={{ $json.summary }}",
+            "처리경로": "={{ $json.route }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "node-append-sheet",
+      "name": "Google Sheets 피드백 정리 저장",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        980,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-urgency-high",
+              "leftValue": "={{ $('JSON 파싱 및 데이터 정리').first().json.urgency }}",
+              "rightValue": "높음",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "node-if-urgency",
+      "name": "긴급도 분기",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "YOUR_ALERT_EMAIL@gmail.com",
+        "subject": "=[PVQ 긴급 피드백] {{ $('JSON 파싱 및 데이터 정리').first().json.category }} - {{ $('JSON 파싱 및 데이터 정리').first().json.test_id }}",
+        "emailType": "text",
+        "message": "=긴급 피드백이 접수되었습니다.\n\n- 접수시각: {{ $('JSON 파싱 및 데이터 정리').first().json.timestamp }}\n- 테스트ID: {{ $('JSON 파싱 및 데이터 정리').first().json.test_id }}\n- AI 유형: {{ $('JSON 파싱 및 데이터 정리').first().json.category }}\n- AI 긴급도: {{ $('JSON 파싱 및 데이터 정리').first().json.urgency }}\n- 한 줄 요약: {{ $('JSON 파싱 및 데이터 정리').first().json.summary }}\n\n원문:\n{{ $('JSON 파싱 및 데이터 정리').first().json.content }}",
+        "options": {}
+      },
+      "id": "node-send-gmail",
+      "name": "Gmail 긴급 알림 발송",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1520,
+        180
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "node-normal-end",
+      "name": "일반 건 시트 기록 완료",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1520,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Google Sheets 새 응답 감지": {
+      "main": [
+        [
+          {
+            "node": "Gemini AI 분류",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini AI 분류": {
+      "main": [
+        [
+          {
+            "node": "JSON 파싱 및 데이터 정리",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JSON 파싱 및 데이터 정리": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets 피드백 정리 저장",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets 피드백 정리 저장": {
+      "main": [
+        [
+          {
+            "node": "긴급도 분기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "긴급도 분기": {
+      "main": [
+        [
+          {
+            "node": "Gmail 긴급 알림 발송",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "일반 건 시트 기록 완료",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
